@@ -1,0 +1,270 @@
+mainBuild:
+  name: occt-step-lite.js
+
+  bindings:
+    # ============================================================
+    # Core OCCT / runtime base types
+    # ============================================================
+    - symbol: Standard_Transient
+    - symbol: Standard_GUID
+
+    # ============================================================
+    # NCollection container base types
+    # Required by TDF_LabelSequence and other OCCT containers.
+    # ============================================================
+    - symbol: NCollection_BaseSequence
+
+    # ============================================================
+    # Strings
+    # ============================================================
+    - symbol: TCollection_ExtendedString
+    - symbol: TCollection_AsciiString
+
+    # ============================================================
+    # Document hierarchy
+    # TDocStd_Document derives through CDM_Document.
+    # ============================================================
+    - symbol: CDM_Document
+    - symbol: TDocStd_Document
+    - symbol: Handle_TDocStd_Document
+
+    # ============================================================
+    # OCAF data framework
+    # ============================================================
+    - symbol: TDF_Data
+    - symbol: Handle_TDF_Data
+
+    - symbol: TDF_Label
+    - symbol: TDF_LabelSequence
+
+    - symbol: TDF_Attribute
+    - symbol: Handle_TDF_Attribute
+
+    # ============================================================
+    # TDataStd attribute hierarchy
+    #
+    # XCAFDoc_ShapeTool and XCAFDoc_ColorTool derive from
+    # TDataStd_GenericEmpty.
+    # ============================================================
+    - symbol: TDataStd_GenericEmpty
+    - symbol: TDataStd_GenericExtString
+    - symbol: TDataStd_Name
+    - symbol: Handle_TDataStd_Name
+
+    # ============================================================
+    # XCAF document tools
+    # ============================================================
+    - symbol: XCAFDoc_DocumentTool
+
+    - symbol: XCAFDoc_ShapeTool
+    - symbol: Handle_XCAFDoc_ShapeTool
+
+    - symbol: XCAFDoc_ColorTool
+    - symbol: Handle_XCAFDoc_ColorTool
+
+    - symbol: XCAFDoc_ColorType
+
+    # ============================================================
+    # STEP/XCAF import and export
+    # ============================================================
+    - symbol: STEPCAFControl_Reader
+    - symbol: STEPCAFControl_Writer
+
+    # Base STEP reader/writer types are included to register
+    # inheritance and exposed method signatures.
+    - symbol: STEPControl_Reader
+    - symbol: STEPControl_Writer
+    - symbol: STEPControl_StepModelType
+
+    # Work-session types used by STEPCAF APIs.
+    - symbol: XSControl_Reader
+    - symbol: XSControl_WorkSession
+    - symbol: Handle_XSControl_WorkSession
+
+    - symbol: IFSelect_ReturnStatus
+
+    # ============================================================
+    # Progress reporting
+    # ============================================================
+    - symbol: Message_ProgressRange
+
+    # ============================================================
+    # Topology
+    # ============================================================
+    - symbol: TopoDS
+    - symbol: TopoDS_Builder
+    - symbol: TopoDS_Shape
+    - symbol: TopoDS_Face
+    - symbol: TopoDS_Edge
+    - symbol: TopoDS_Compound
+    - symbol: TopoDS_Shell
+    - symbol: TopoDS_Solid
+    - symbol: TopoDS_Wire
+    - symbol: TopoDS_Vertex
+
+    - symbol: TopAbs_ShapeEnum
+    - symbol: TopAbs_Orientation
+
+    - symbol: TopExp_Explorer
+
+    # ============================================================
+    # Transformations and geometry primitives
+    # ============================================================
+    - symbol: TopLoc_Location
+
+    - symbol: gp_Trsf
+    - symbol: gp_Pnt
+    - symbol: gp_Pnt2d
+    - symbol: gp_XYZ
+    - symbol: gp_Vec
+    - symbol: gp_Dir
+    - symbol: gp_Mat
+    - symbol: gp_GTrsf
+    - symbol: gp_Ax2
+    - symbol: gp_Pln
+    - symbol: gp_Cylinder
+
+    # ============================================================
+    # Colors
+    # ============================================================
+    - symbol: Quantity_Color
+    - symbol: Quantity_ColorRGBA
+    - symbol: Quantity_TypeOfColor
+
+    # ============================================================
+    # Meshing
+    #
+    # BRepMesh_IncrementalMesh derives from
+    # BRepMesh_DiscretRoot.
+    # ============================================================
+    - symbol: BRepMesh_DiscretRoot
+    - symbol: BRepMesh_IncrementalMesh
+
+    # ============================================================
+    # Triangulation
+    # ============================================================
+    - symbol: BRep_Tool
+    - symbol: BRepAdaptor_Surface
+    - symbol: Adaptor3d_Surface
+    - symbol: BRepLProp_SLProps
+
+    - symbol: BRepAdaptor_Curve
+    - symbol: GeomAdaptor_Curve
+    - symbol: Adaptor3d_Curve
+    - symbol: GeomAbs_CurveType
+
+    - symbol: Poly_Triangulation
+    - symbol: Handle_Poly_Triangulation
+    - symbol: Poly_Triangle
+    - symbol: Poly_Array1OfTriangle
+    - symbol: Poly_Connect
+    - symbol: StdPrs_ToolTriangulatedShape
+
+    # Useful if you switch from curve sampling to polygons that
+    # exactly match OCCT's tessellation.
+    - symbol: Poly_PolygonOnTriangulation
+    - symbol: Handle_Poly_PolygonOnTriangulation
+
+    # ============================================================
+    # Curves used by BRep_Tool.Curve(...)
+    #
+    # Handle_Geom_Curve.get()
+    #   -> Geom_Curve
+    #   -> Geom_Geometry
+    #   -> Standard_Transient
+    # ============================================================
+    - symbol: Geom_Geometry
+    - symbol: Geom_Curve
+    - symbol: Handle_Geom_Curve
+    - symbol: Handle_Geom_TrimmedCurve
+    - symbol: Geom_Plane
+    - symbol: Handle_Geom_Plane
+    - symbol: GeomAbs_SurfaceType
+
+    # These concrete curve types should not be necessary merely for
+    # curve.Value(), but including them avoids runtime registration
+    # issues when Embind returns a concrete derived curve.
+    - symbol: Geom_Line
+    - symbol: Geom_Circle
+    - symbol: Geom_Ellipse
+    - symbol: Geom_TrimmedCurve
+    - symbol: Geom_BoundedCurve
+    - symbol: Geom_BezierCurve
+    - symbol: Geom_BSplineCurve
+    - symbol: Geom_Surface
+    - symbol: Geom_ElementarySurface
+    
+
+    # Supporting analytic geometry returned by concrete curves.
+    - symbol: gp_Ax1
+    - symbol: gp_Ax2
+    - symbol: gp_Ax3
+    - symbol: gp_Lin
+    - symbol: gp_Circ
+    - symbol: gp_Elips
+
+    # ============================================================
+    # Primitive operations
+    # ============================================================
+    - symbol: BRepPrimAPI_MakeBox
+    - symbol: BRepPrimAPI_MakeCylinder
+    - symbol: BRepPrimAPI_MakePrism
+    - symbol: BRepPrimAPI_MakeOneAxis
+    - symbol: BRepPrimAPI_MakeSweep
+    - symbol: BRepBuilderAPI_MakePolygon
+    - symbol: BRepBuilderAPI_MakeEdge
+    - symbol: BRepBuilderAPI_MakeWire
+    - symbol: BRepBuilderAPI_MakeFace
+    - symbol: BRepBuilderAPI_Copy
+    - symbol: BRepBuilderAPI_Transform
+    - symbol: BRepBuilderAPI_GTransform
+    - symbol: BRepBuilderAPI_Command
+    - symbol: BRepBuilderAPI_MakeShape
+    - symbol: BRepBuilderAPI_ModifyShape
+    - symbol: BRepBuilderAPI_FindPlane
+    - symbol: GC_Root
+    - symbol: GC_MakeArcOfCircle
+
+    # ============================================================
+    # Boolean operations
+    # ============================================================
+    - symbol: BRepAlgoAPI_Algo
+    - symbol: BRepAlgoAPI_BuilderAlgo
+    - symbol: BRepAlgoAPI_BooleanOperation
+    - symbol: BRepAlgoAPI_Fuse
+    - symbol: BRepAlgoAPI_Cut
+    - symbol: BRepAlgoAPI_Common
+
+    # Common Boolean argument containers.
+    - symbol: TopTools_ListOfShape
+    - symbol: NCollection_BaseList
+    - symbol: TColStd_Array1OfInteger
+    - symbol: TColgp_Array1OfDir
+
+    # ============================================================
+    # Brep tools
+    # ============================================================
+    - symbol: BinTools
+    - symbol: BRepTools
+    - symbol: BRep_Builder
+    - symbol: BRepBuilderAPI_ModifyShape
+
+    - symbol: HLRAppli_ReflectLines
+    - symbol: HLRBRep_TypeOfResultingEdge
+    - symbol: GCPnts_TangentialDeflection
+    - symbol: Bnd_Box
+    - symbol: BRepBndLib
+
+  emccFlags:
+    - -O3
+    - -flto
+    - -sEXPORT_ES6=1
+    - -sUSE_ES6_IMPORT_META=0
+    - -sEXPORTED_RUNTIME_METHODS=['FS']
+    - -sFILESYSTEM=1
+    - -sALLOW_MEMORY_GROWTH=1
+    - -sINITIAL_MEMORY=128MB
+    - -sMAXIMUM_MEMORY=4GB
+    - -sMODULARIZE=1
+    - -sENVIRONMENT=web,worker
+    - -sDISABLE_EXCEPTION_CATCHING=1
